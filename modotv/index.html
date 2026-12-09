@@ -2,263 +2,381 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0B13">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#100D16">
 <title>Mapa de Telas · Modo TV</title>
-<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--fundo:#0E0B13;--painel:#1A1522;--painel2:#221C2C;--linha:#2E2639;--ink:#F3EFF7;--ink2:#B3AABF;--ink3:#857C93;
-  --mag:#E0187B;--lar:#F58220;--azul:#2FA4E7;--roxo:#9B8AFB;--verde:#2FBF8F;--amar:#F2A93B}
+html,body{margin:0;height:100%;background:#100D16;overflow:hidden;cursor:none}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0E0B13;color:#F3EFF7;font-family:'DM Sans',system-ui,Arial,sans-serif;overflow:hidden;cursor:none}
-#palco{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#0E0B13;-webkit-transform-origin:0 0;transform-origin:0 0}
-.topo{position:absolute;left:0;top:0;width:1920px;height:110px;display:flex;align-items:center;gap:24px;padding:0 56px;border-bottom:1px solid #2E2639}
-.marca{display:flex;align-items:flex-end;gap:6px;height:44px}.marca i{display:block;width:12px;border-radius:4px;background:linear-gradient(180deg,#F58220,#E0187B)}
-.topo h1{font-family:Archivo,Arial;font-weight:800;font-size:40px;margin:0}
-.topo .sub{font-size:24px;color:#B3AABF}
-.topo .esp{flex:1}
-.hora{font-family:Archivo;font-size:52px;font-weight:700;font-variant-numeric:tabular-nums}
-.at{font-size:20px;color:#857C93;text-align:right;line-height:1.2}
-.pontos{position:absolute;left:0;bottom:0;width:1920px;height:56px;display:flex;align-items:center;justify-content:center;gap:16px}
-.pontos span{display:flex;align-items:center;gap:10px;font-size:20px;color:#857C93}
-.pontos span i{display:block;width:44px;height:6px;border-radius:3px;background:#2E2639;overflow:hidden;position:relative}
-.pontos span.on{color:#F3EFF7}
-.pontos span.on i b{position:absolute;left:0;top:0;bottom:0;background:#E0187B;width:0}
-.tela{position:absolute;left:56px;top:140px;width:1808px;height:860px;opacity:0;transition:opacity .6s;pointer-events:none}
-.tela.on{opacity:1}
-h2{font-family:Archivo;font-weight:800;font-size:44px;margin:0 0 22px}
-h2 small{font-family:'DM Sans';font-weight:500;font-size:24px;color:#B3AABF;margin-left:10px}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;grid-gap:20px}
-.kpi{background:#1A1522;border-radius:20px;padding:24px 26px;border-top:6px solid #444}
-.kpi b{display:block;font-family:Archivo;font-weight:800;font-size:64px;line-height:1.05;font-variant-numeric:tabular-nums}
-.kpi.din b{font-size:42px;line-height:1.5}
-.kpi small{font-size:22px;color:#B3AABF}
-.cols{display:grid;gap:24px;grid-gap:24px;margin-top:26px}
-.caixa{background:#1A1522;border-radius:20px;padding:24px 28px;overflow:hidden}
-.caixa h3{font-size:26px;margin:0 0 14px;color:#B3AABF;font-weight:700}
-.lin{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #2E2639;font-size:25px}
-.lin:first-of-type{border-top:0}
-.lin span:last-child{color:#B3AABF;white-space:nowrap}
-.vazio{font-size:24px;color:#857C93;padding:10px 0}
-/* mapa de telas */
-.mapa{display:flex;flex-wrap:wrap;gap:18px;align-content:flex-start}
-.grp{background:#1A1522;border-radius:18px;padding:16px 18px;max-width:100%}
-.grp h4{margin:0 0 12px;font-size:28px;color:#B3AABF}
-.grp h4 small{color:#857C93;font-weight:500}
-.locs{display:flex;flex-wrap:wrap;gap:10px 18px}
-.loc{display:flex;align-items:center;gap:8px}
-.loc em{font-style:normal;font-size:22px;color:#857C93;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tl{display:flex;gap:4px;flex-wrap:wrap}
-.t{width:38px;height:38px;border-radius:8px;background:#2FBF8F}
-.t.prob{background:#E0187B;box-shadow:0 0 0 3px rgba(224,24,123,.35)}
-.t.vist{background:#2FA4E7}
-.t.pend{background:#4A4256}
-.leg{display:flex;gap:28px;margin-bottom:18px}
-.leg div{display:flex;align-items:center;gap:12px;font-size:24px;color:#B3AABF}
-.leg b{font-family:Archivo;font-size:40px;color:#F3EFF7}
-.leg i{display:block;width:24px;height:24px;border-radius:6px}
-/* andamento */
-.big5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;grid-gap:20px}
-.rosca{display:flex;align-items:center;gap:30px}
-.rosca .lg div{display:flex;align-items:center;gap:12px;font-size:24px;margin:8px 0}
-.rosca .lg i{display:block;width:18px;height:18px;border-radius:4px}
-.rosca .lg b{margin-left:auto;padding-left:18px;font-family:Archivo}
-.barra{display:flex;align-items:center;gap:16px;margin:14px 0;font-size:24px}
-.barra span:first-child{width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barra div{flex:1;height:26px;background:#221C2C;border-radius:8px;overflow:hidden}
-.barra div i{display:block;height:100%;background:#F58220;border-radius:8px}
-.barra b{width:80px;text-align:right;font-family:Archivo}
-/* login */
-#entrar{position:fixed;top:0;right:0;bottom:0;left:0;background:#0E0B13;display:none;align-items:center;justify-content:center;cursor:auto;z-index:9}
-#entrar.on{display:flex}
-#entrar form{width:640px;background:#1A1522;border-radius:24px;padding:44px}
-#entrar h2{font-size:40px}
-#entrar p{font-size:22px;color:#B3AABF;margin:0 0 24px}
-#entrar label{display:block;font-size:20px;color:#B3AABF;margin:16px 0 8px}
-#entrar input{width:100%;font-size:28px;padding:16px;border-radius:14px;border:2px solid #2E2639;background:#221C2C;color:#F3EFF7}
-#entrar input:focus,#entrar button:focus{outline:4px solid #F58220}
-#entrar button{margin-top:26px;width:100%;font-size:28px;font-weight:800;padding:18px;border:0;border-radius:14px;background:#E0187B;color:#fff}
-#eAviso{color:#FF8FB1;font-size:22px;min-height:28px;margin-top:12px}
-#pausa{position:absolute;right:56px;bottom:66px;font-size:20px;color:#F2A93B;display:none}
-/* navegador de TV antigo: sem gap em flex -> margens */
-.semgap .topo>*{margin-right:24px}.semgap .marca i{margin-right:6px}.semgap .lin>span:first-child{margin-right:16px}
-.semgap .mapa>.grp{margin:0 18px 18px 0}.semgap .locs>.loc{margin:0 18px 10px 0}.semgap .loc em{margin-right:8px}
-.semgap .tl>.t{margin:0 4px 4px 0}.semgap .leg>div{margin-right:28px}.semgap .leg i{margin-right:12px}
-.semgap .rosca>svg{margin-right:30px}.semgap .rosca .lg i{margin-right:12px}.semgap .barra>*{margin-right:16px}.semgap .pontos span{margin:0 8px}
+/* ========== Mapa de Telas em Modo TV (telão) ========== */
+  #modoTVMapaPage{ position:fixed; top:0; right:0; bottom:0; left:0; z-index:121; background:#100D16; color:#F2EEF5; overflow:hidden; display:block; font-family:'Segoe UI', system-ui, Arial, sans-serif; }
+#modoTVMapaPage .tvm-palco{ position:absolute; left:0; top:0; width:1920px; height:1080px; -webkit-transform-origin:0 0; transform-origin:0 0; background:#100D16; padding:26px 32px; display:flex; flex-direction:column; gap:18px; }
+#modoTVMapaPage .tvm-topo{ display:flex; align-items:center; gap:18px; }
+#modoTVMapaPage .tvm-logo{ display:flex; align-items:flex-end; gap:5px; height:38px; }
+#modoTVMapaPage .tvm-logo i{ width:10px; border-radius:3px; background:linear-gradient(180deg,#D9538F,#F7962C); display:block; }
+#modoTVMapaPage h1{ margin:0; font-size:32px; font-weight:800; letter-spacing:-.01em; color:#F2EEF5; }
+#modoTVMapaPage .tvm-sub{ color:#8A8396; font-size:16px; margin-top:2px; }
+#modoTVMapaPage .tvm-vivo{ margin-left:auto; display:flex; align-items:center; gap:10px; font-size:16px; color:#B9B1C6; }
+#modoTVMapaPage .tvm-vivo b{ width:12px; height:12px; border-radius:50%; background:#25B987; animation:tvmVivo 1.6s ease-in-out infinite; }
+@keyframes tvmVivo{ 0%{ box-shadow:0 0 0 0 rgba(37,185,135,.7);} 70%{ box-shadow:0 0 0 12px rgba(37,185,135,0);} 100%{ box-shadow:0 0 0 0 rgba(37,185,135,0);} }
+#modoTVMapaPage .tvm-relogio{ font-size:34px; font-weight:800; font-variant-numeric:tabular-nums; margin-left:22px; }
+#modoTVMapaPage .tvm-fechar{ margin-left:16px; width:44px; height:44px; border-radius:12px; border:1px solid rgba(154,147,166,.3); background:#1C1724; color:#F2EEF5; font-size:20px; cursor:pointer; }
+#modoTVMapaPage .tvm-kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+#modoTVMapaPage .tvm-kpi{ background:#1C1724; border:1px solid rgba(154,147,166,.22); border-radius:16px; padding:14px 22px; display:flex; align-items:center; gap:18px; }
+#modoTVMapaPage .tvm-kpi .n{ font-size:56px; font-weight:800; line-height:1; font-variant-numeric:tabular-nums; }
+#modoTVMapaPage .tvm-kpi .l{ font-size:18px; color:#B9B1C6; font-weight:600; }
+#modoTVMapaPage .tvm-kpi.vm .n{ color:#F0386B; }
+#modoTVMapaPage .tvm-kpi.az .n{ color:#4F8BFF; }
+#modoTVMapaPage .tvm-kpi.vd .n{ color:#25B987; }
+#modoTVMapaPage .tvm-kpi.vm.alerta{ border-color:rgba(240,56,107,.7); animation:tvmAlerta 1.6s ease-in-out infinite; }
+@keyframes tvmAlerta{ 50%{ box-shadow:0 0 28px rgba(240,56,107,.45); } }
+#modoTVMapaPage .tvm-corpo{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 400px; gap:18px; }
+#modoTVMapaPage .tvm-mapa{ display:grid; grid-template-columns:1.25fr 1fr; grid-template-rows:auto 1fr; gap:16px; min-height:0; }
+#modoTVMapaPage .tvm-coluna{ display:flex; flex-direction:column; gap:16px; }
+#modoTVMapaPage .tvm-grupo{ background:#1C1724; border:1px solid rgba(154,147,166,.22); border-radius:16px; padding:14px 18px; min-height:0; }
+#modoTVMapaPage .tvm-grupo h2{ margin:0 0 10px; font-size:18px; font-weight:800; display:flex; align-items:center; gap:10px; color:#F2EEF5; }
+#modoTVMapaPage .tvm-grupo h2 small{ font-size:14px; color:#8A8396; font-weight:600; }
+#modoTVMapaPage .tvm-linha{ display:flex; align-items:center; gap:10px; margin:7px 0; }
+#modoTVMapaPage .tvm-linha .nome{ width:118px; flex:none; font-size:15px; font-weight:700; color:#B9B1C6; }
+#modoTVMapaPage .tvm-telas{ display:flex; flex-wrap:wrap; gap:6px; }
+#modoTVMapaPage .tvm-t{ width:34px; height:34px; border-radius:8px; display:grid; place-items:center; font-size:13px; font-weight:800; color:#fff; background:rgba(37,185,135,.85); transition:background .5s ease; }
+#modoTVMapaPage .tvm-clientes{ grid-column:1 / span 2; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+#modoTVMapaPage .tvm-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+#modoTVMapaPage .tvm-chip{ font-size:13px; font-weight:700; padding:6px 10px; border-radius:8px; color:#fff; background:rgba(37,185,135,.85); transition:background .5s ease; white-space:nowrap; }
+#modoTVMapaPage .vist{ background:#4F8BFF !important; box-shadow:0 0 10px rgba(79,139,255,.45); }
+#modoTVMapaPage .prob{ background:#F0386B !important; animation:tvmBrilha 1.4s ease-in-out infinite; }
+@keyframes tvmBrilha{ 0%,100%{ box-shadow:0 0 6px rgba(240,56,107,.6); transform:scale(1);} 50%{ box-shadow:0 0 0 5px rgba(240,56,107,.25), 0 0 22px rgba(240,56,107,.95); transform:scale(1.08);} }
+#modoTVMapaPage .muda{ animation:tvmMuda .9s ease; }
+#modoTVMapaPage .prob.muda{ animation:tvmMuda .9s ease, tvmBrilha 1.4s ease-in-out .9s infinite; }
+@keyframes tvmMuda{ 0%{ transform:scale(1.5);} 100%{ transform:scale(1);} }
+#modoTVMapaPage .tvm-lado{ display:flex; flex-direction:column; gap:16px; min-height:0; }
+#modoTVMapaPage .tvm-caixa{ background:#1C1724; border:1px solid rgba(154,147,166,.22); border-radius:16px; padding:14px 18px; min-height:0; overflow:hidden; }
+#modoTVMapaPage .tvm-caixa h3{ margin:0 0 10px; font-size:18px; font-weight:800; color:#F2EEF5; }
+#modoTVMapaPage .tvm-item{ display:flex; gap:10px; align-items:baseline; padding:7px 0; border-bottom:1px solid rgba(154,147,166,.22); font-size:15px; }
+#modoTVMapaPage .tvm-item:last-child{ border-bottom:0; }
+#modoTVMapaPage .tvm-item b{ font-variant-numeric:tabular-nums; min-width:62px; }
+#modoTVMapaPage .tvm-item .x{ color:#B9B1C6; }
+#modoTVMapaPage .tvm-vazio{ color:#8A8396; font-size:15px; padding:6px 0; }
+#modoTVMapaPage .tvm-evento{ font-size:14px; padding:6px 0; border-bottom:1px solid rgba(154,147,166,.22); color:#B9B1C6; animation:tvmEntra .6s ease; }
+#modoTVMapaPage .tvm-evento em{ font-style:normal; color:#8A8396; margin-right:6px; font-variant-numeric:tabular-nums; }
+@keyframes tvmEntra{ from{ opacity:0; transform:translateY(-8px);} to{ opacity:1; transform:none;} }
+#modoTVMapaPage .tvm-aviso{ position:absolute; left:50%; top:24px; transform:translate(-50%,-160%); background:#241E2E; border:2px solid #F0386B; border-radius:14px; padding:14px 26px; font-size:22px; font-weight:800; box-shadow:0 20px 40px rgba(0,0,0,.5); transition:transform .5s ease; z-index:5; }
+#modoTVMapaPage .tvm-aviso.ok{ border-color:#25B987; }
+#modoTVMapaPage .tvm-aviso.az{ border-color:#4F8BFF; }
+#modoTVMapaPage .tvm-aviso.mostra{ transform:translate(-50%,0); }
+/* navegador de TV antigo, sem "gap" em flex: margens no lugar */
+.semgap #modoTVMapaPage .tvm-palco>*{margin-bottom:18px}
+.semgap #modoTVMapaPage .tvm-topo>*{margin-right:18px}
+.semgap #modoTVMapaPage .tvm-logo i{margin-right:5px}
+.semgap #modoTVMapaPage .tvm-vivo b{margin-right:10px}
+.semgap #modoTVMapaPage .tvm-kpi .n{margin-right:18px}
+.semgap #modoTVMapaPage .tvm-coluna>*,.semgap #modoTVMapaPage .tvm-lado>*{margin-bottom:16px}
+.semgap #modoTVMapaPage .tvm-grupo h2 small{margin-left:10px}
+.semgap #modoTVMapaPage .tvm-linha .nome{margin-right:10px}
+.semgap #modoTVMapaPage .tvm-t,.semgap #modoTVMapaPage .tvm-chip{margin:0 6px 6px 0}
+.semgap #modoTVMapaPage .tvm-item b{margin-right:10px}
+#modoTVMapaPage .tvm-t{text-align:center;line-height:34px}
+#tvmMsg{position:absolute;left:0;right:0;top:470px;text-align:center;font:800 40px 'Segoe UI',Arial,sans-serif;color:#F2A93B;display:none}
 </style>
 </head>
 <body>
-<div id="palco">
-  <div class="topo">
-    <div class="marca"><i style="height:16px"></i><i style="height:26px"></i><i style="height:35px"></i><i style="height:44px"></i></div>
-    <div><h1 id="titulo">Mapa de Telas</h1><div class="sub" id="subt">Modo TV</div></div>
-    <div class="esp"></div>
-    <div class="at" id="at">conectando…</div>
-    <div class="hora" id="hora">--:--</div>
+<div id="modoTVMapaPage" aria-label="Mapa de Telas em Modo TV">
+  <div class="tvm-palco" id="tvmPalco">
+    <div class="tvm-aviso" id="tvmAviso"></div>
+    <div id="tvmMsg"></div>
+    <div class="tvm-topo">
+      <div class="tvm-logo" aria-hidden="true"><i style="height:100%"></i><i style="height:70%"></i><i style="height:84%"></i><i style="height:54%"></i></div>
+      <div><h1>Mapa de Telas — VTM Mídia</h1><div class="tvm-sub">Situação de cada tela em tempo real</div></div>
+      <div class="tvm-vivo" id="tvmVivo"><b></b>ao vivo · atualiza a cada 30 s</div>
+      <div class="tvm-relogio" id="tvmRelogio">--:--</div>
+      
+    </div>
+    <div class="tvm-kpis">
+      <div class="tvm-kpi vm" id="tvmKVm"><div class="n" id="tvmNVm">0</div><div class="l">com problema</div></div>
+      <div class="tvm-kpi az"><div class="n" id="tvmNAz">0</div><div class="l">em vistoria</div></div>
+      <div class="tvm-kpi vd"><div class="n" id="tvmNVd">0</div><div class="l">funcionando</div></div>
+      <div class="tvm-kpi"><div class="n" id="tvmNTot">0</div><div class="l">telas no total</div></div>
+    </div>
+    <div class="tvm-corpo">
+      <div class="tvm-mapa" id="tvmMapa"></div>
+      <div class="tvm-lado">
+        <div class="tvm-caixa" style="flex:1.2"><h3>🔴 Precisam de ação</h3><div id="tvmProb"></div></div>
+        <div class="tvm-caixa" style="flex:.7"><h3>🔵 Em vistoria</h3><div id="tvmVist"></div></div>
+        <div class="tvm-caixa" style="flex:1"><h3>🕒 Últimas atualizações</h3><div id="tvmEv"></div></div>
+      </div>
+    </div>
   </div>
-
-  
-
-  <section class="tela" id="t-mapa" data-nome="Mapa de Telas">
-    <div class="leg" id="mapaLeg"></div>
-    <div class="mapa" id="mapaGrupos"></div>
-  </section>
-
-  
-
-  
-
-  
-  <div class="pontos" id="pontos" style="display:none"></div>
 </div>
-
-
-
 <script>
-(function(){
-const SB_URL='https://xqeyhsuoinayuwydyesu.supabase.co';
-const SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZXloc3VvaW5heXV3eWR5ZXN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2ODM2NjAsImV4cCI6MjEwODI1OTY2MH0.qI3ExHVnS4gudCM4U4JSuPidzJUSVKneOcydoSLoMLw';
-const K_AUTH='tv-os:auth', GIRO=30000, ATUALIZA=60000;
-const $=id=>document.getElementById(id);
-const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const brl=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const num=v=>{ if(typeof v==='number') return v; const t=String(v==null?'':v).trim(); if(!t) return 0; const x=Number(t.indexOf(',')>=0?t.replace(/\./g,'').replace(',','.'):t); return isNaN(x)?0:x; };
-const p2=n=>String(n).padStart(2,'0');
+/* ===== Mapa de Telas · Modo TV (página própria, igual ao Modo TV do Painel de OS) ===== */
+var SB_URL='https://xqeyhsuoinayuwydyesu.supabase.co';
+var SB_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxZXloc3VvaW5heXV3eWR5ZXN1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2ODM2NjAsImV4cCI6MjEwODI1OTY2MH0.qI3ExHVnS4gudCM4U4JSuPidzJUSVKneOcydoSLoMLw';
+var CHAVE=decodeURIComponent(((location.hash||'').match(/chave=([^&]+)/i)||(location.search||'').match(/chave=([^&]+)/i)||[])[1]||'').trim();
+var items=[], EMPRESA={telas:[]}, _tvmIndice=null, _tvmTotal=-1, _tvmAnterior=null;
 
-/* ---------- escala: o palco de 1920×1080 cabe em qualquer TV ---------- */
-function escala(){
+/* --- funções do Painel de OS, copiadas sem alteração --- */
+function escVist(t){
+  return String(t == null ? '' : t)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function mtOSAbertas(){
+  return items.filter(x => x.status !== 'concluida' && !x.arquivada);
+}
+function mtMesmoLocal(nomeLocal, localOS){
+  if(!localOS) return false;
+  // normaliza: minúsculas, sem acento, só letras/números separados por espaço
+  const norm = s => String(s).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]+/g,' ').trim();
+  const a = norm(nomeLocal), b = norm(localOS);
+  if(!a || !b) return false;
+  if(a === b) return true;
+  // O texto da OS deve COMEÇAR pelo nome do local (ou vice-versa), como prefixo
+  // de palavra inteira. Assim "Novo Aleixo" NÃO casa com o cadastro "Aleixo"
+  // (Aleixo não é prefixo de "novo aleixo"), mas "Terminal 3 - totem" casa com
+  // o cadastro "Terminal 3".
+  const prefixoPalavra = (texto, alvo) => texto === alvo || texto.startsWith(alvo + ' ');
+  return prefixoPalavra(b, a) || prefixoPalavra(a, b);
+}
+function mtNumerosTelaNoTexto(os){
+  const txt = ((os.tipo||'') + ' ' + (os.diagnostico||'') + ' ' + (os.local||'')).toLowerCase();
+  if(!/tela/.test(txt)) return [];   // só conta se a OS fala em "tela"
+  const nums = [];
+  // pega cada trecho iniciado por "tela(s)" e lê os números que vêm logo depois,
+  // ligados por vírgula, espaço ou "e". Cobre tanto "tela 6,7,8" quanto
+  // "tela 1, tela 2, tela 3".
+  const re = /telas?\s*n?º?\s*([0-9º°]+(?:\s*(?:,|e|\s)\s*[0-9º°]+)*)/g;
+  let m;
+  while((m = re.exec(txt)) !== null){
+    (m[1].match(/\d{1,3}/g) || []).forEach(n => nums.push(parseInt(n, 10)));
+  }
+  return [...new Set(nums)];   // sem repetidos, na ordem citada
+}
+function mtCodigo(grupo, local, i){
+  const m = String(local).match(/(\d+)/);
+  let pre;
+  if(grupo === 'Terminais')      pre = 'T' + (m ? m[1] : '');
+  else if(grupo === 'Estações')  pre = 'E' + (m ? m[1] : '');
+  else pre = String(local).split(/[\s(—]/)[0].slice(0,7).toUpperCase();
+  return pre + '-' + String(i).padStart(2,'0');
+}
+function mtMontar(){
+  const abertas = mtOSAbertas();
+  const grupos = (EMPRESA.telas || []);
+
+  return grupos.map(g => ({
+    grupo: g.grupo,
+    tipo: g.tipo,
+    locais: (g.locais || []).map(loc => {
+      // OS abertas relacionadas a este local — pelo campo "local" OU pela
+      // lista de locais de uma vistoria múltipla (vistoriaLocais)
+      const naVistoria = os => (os.vistoriaLocais || []).some(L => mtMesmoLocal(loc.nome, L));
+      const doLocal = abertas.filter(os => mtMesmoLocal(loc.nome, os.local) || naVistoria(os));
+      const jaTeveOS = items.some(os => mtMesmoLocal(loc.nome, os.local) || naVistoria(os));
+
+      // visita técnica é rotina, não defeito: entra como "em vistoria" (azul)
+      const ehVisita = os => (os.acao === 'visita');
+
+      // OS sem telaCodigo, separadas por: cita uma tela no texto x não cita
+      const semCodigo = doLocal.filter(os => !os.telaCodigo);
+      const osPorNumero = {};       // número da tela -> OS de PROBLEMA que a menciona
+      const vistoriaPorNumero = {}; // número da tela -> OS de VISITA que a menciona
+      let osLocalGenerica = null;   // problema no local, sem apontar tela
+      let vistoriaGenerica = null;  // visita no local, sem apontar tela
+      semCodigo.forEach(os => {
+        const nums = mtNumerosTelaNoTexto(os);   // pode citar várias: "telas 6,7,8"
+        if(ehVisita(os)){
+          if(nums.length){ nums.forEach(n => { if(!vistoriaPorNumero[n]) vistoriaPorNumero[n] = os; }); }
+          else if(!vistoriaGenerica){ vistoriaGenerica = os; }
+        } else {
+          if(nums.length){ nums.forEach(n => { if(!osPorNumero[n]) osPorNumero[n] = os; }); }
+          else if(!osLocalGenerica){ osLocalGenerica = os; }
+        }
+      });
+
+      const telas = [];
+      for(let i = 1; i <= (loc.qtd || 0); i++){
+        const cod = mtCodigo(g.grupo, loc.nome, i);
+        const osDaTelaBruta = doLocal.find(os => (os.telaCodigo || '') === cod);
+        // OS com telaCodigo: se for visita, vira estado de vistoria
+        const osDaTela = (osDaTelaBruta && !ehVisita(osDaTelaBruta)) ? osDaTelaBruta : null;
+        const vistoriaDaTela = (osDaTelaBruta && ehVisita(osDaTelaBruta)) ? osDaTelaBruta : null;
+
+        let st, os = null;
+        // problemas primeiro (têm prioridade sobre vistoria)
+        if(osDaTela){ st = 'nc'; os = osDaTela; }
+        else if(osPorNumero[i]){ st = 'nc'; os = osPorNumero[i]; }  // "tela 3" no texto → só a 3
+        else if(osLocalGenerica){ st = 'local'; os = osLocalGenerica; }  // problema no local, sem tela definida
+        // depois, vistoria (rotina, não é problema)
+        else if(vistoriaDaTela){ st = 'vistoria'; os = vistoriaDaTela; }
+        else if(vistoriaPorNumero[i]){ st = 'vistoria'; os = vistoriaPorNumero[i]; }
+        else if(vistoriaGenerica){ st = 'vistoria'; os = vistoriaGenerica; }
+        else if(jaTeveOS){ st = 'ok'; }
+        else { st = 'pend'; }
+
+        telas.push({ num:i, codigo:cod, status:st, os:os, local:loc.nome, grupo:g.grupo });
+      }
+      return { ...loc, telas };
+    })
+  }));
+}
+function tvmEstado(st){ return (st === 'nc' || st === 'local') ? 'prob' : (st === 'vistoria' ? 'vist' : 'ok'); }
+function tvmChave(t){ return t.grupo + '|' + t.local + '|' + t.codigo; }
+function tvmHora(){ const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function tvmEvento(txt, tipo){
+  const ev = document.getElementById('tvmEv');
+  ev.insertAdjacentHTML('afterbegin', '<div class="tvm-evento"><em>' + tvmHora() + '</em>' + escVist(txt) + '</div>');
+  while(ev.children.length > 6) ev.lastChild.remove();
+  const a = document.getElementById('tvmAviso');
+  a.className = 'tvm-aviso ' + (tipo || ''); a.textContent = txt;
+  requestAnimationFrame(function(){ a.classList.add('mostra'); });
+  clearTimeout(window._tvmAv); window._tvmAv = setTimeout(function(){ a.classList.remove('mostra'); }, 4000);
+}
+function tvmMontaEstrutura(grupos){
+  _tvmIndice = {}; let k = 0;
+  const id = function(t){ const key = tvmChave(t); if(!(key in _tvmIndice)) _tvmIndice[key] = 'tvm' + (k++); return _tvmIndice[key]; };
+  const curto = function(c){ return String(c).indexOf('-') >= 0 ? String(c).split('-').pop() : c; };
+  const total = function(g){ return g.locais.reduce(function(n, l){ return n + l.telas.length; }, 0); };
+  const quadros = grupos.filter(function(g){ return g.locais.some(function(l){ return l.telas.length > 1; }); });
+  const clientes = grupos.filter(function(g){ return quadros.indexOf(g) < 0; });
+  const blocoQ = function(g){
+    return '<div class="tvm-grupo"><h2>' + escVist(g.grupo) + ' <small>' + total(g) + ' telas</small></h2>' +
+      g.locais.filter(function(l){ return l.telas.length; }).map(function(l){
+        return '<div class="tvm-linha"><div class="nome">' + escVist(l.nome.replace('Plataforma ', 'Plat. ')) + '</div><div class="tvm-telas">' +
+          l.telas.map(function(t){ return '<div class="tvm-t" id="' + id(t) + '" title="' + escVist(t.codigo) + '">' + escVist(curto(t.codigo)) + '</div>'; }).join('') +
+          '</div></div>';
+      }).join('') + '</div>';
+  };
+  const blocoC = function(g){
+    return '<div class="tvm-grupo"><h2>' + escVist(g.grupo) + ' <small>' + total(g) + '</small></h2><div class="tvm-chips">' +
+      g.locais.map(function(l){ return l.telas.map(function(t){
+        return '<span class="tvm-chip" id="' + id(t) + '" title="' + escVist(t.codigo) + '">' + escVist(l.nome.replace(/\s*\(.*?\)/g, '')) + '</span>'; }).join(''); }).join('') +
+      '</div></div>';
+  };
+  document.getElementById('tvmMapa').innerHTML =
+    (quadros[0] ? blocoQ(quadros[0]) : '<div></div>') +
+    '<div class="tvm-coluna">' + quadros.slice(1).map(blocoQ).join('') + '</div>' +
+    '<div class="tvm-clientes">' + clientes.map(blocoC).join('') + '</div>';
+}
+function renderModoTVMapa(){
+  const grupos = mtMontar();
+  const telas = [];
+  grupos.forEach(function(g){ g.locais.forEach(function(l){ l.telas.forEach(function(t){ telas.push(t); }); }); });
+  if(!_tvmIndice || telas.length !== _tvmTotal){ tvmMontaEstrutura(grupos); _tvmTotal = telas.length; }
+  const agora = {};
+  telas.forEach(function(t){
+    const key = tvmChave(t), s = tvmEstado(t.status);
+    agora[key] = { s: s, t: t };
+    const el = document.getElementById(_tvmIndice[key]); if(!el) return;
+    const base = el.classList.contains('tvm-chip') ? 'tvm-chip' : 'tvm-t';
+    const mudou = _tvmAnterior && _tvmAnterior[key] && _tvmAnterior[key] !== s;
+    el.className = base + (s === 'ok' ? '' : ' ' + s) + (mudou ? ' muda' : '');
+    if(mudou) setTimeout(function(){ el.classList.remove('muda'); }, 950);
+  });
+  // avisos: o que mudou desde a última leitura, agrupado por local
+  if(_tvmAnterior){
+    const porLocal = {};
+    Object.keys(agora).forEach(function(key){
+      const antes = _tvmAnterior[key], dep = agora[key].s;
+      if(!antes || antes === dep) return;
+      const t = agora[key].t, ch = t.local + '|' + dep;
+      (porLocal[ch] = porLocal[ch] || { local: t.local, s: dep, antes: antes, telas: [], os: t.os }).telas.push(t.codigo);
+    });
+    Object.keys(porLocal).forEach(function(ch){
+      const m = porLocal[ch], qt = m.telas.length > 1 ? m.telas.length + ' telas' : m.telas[0];
+      if(m.s === 'prob') tvmEvento('🔴 ' + m.local + ': ' + qt + ' com problema' + (m.os && m.os.code ? ' — ' + m.os.code : ''), '');
+      else if(m.s === 'vist') tvmEvento('🔵 Vistoria em ' + m.local + (m.os && m.os.code ? ' — ' + m.os.code : ''), 'az');
+      else if(m.antes === 'vist') tvmEvento('✅ Vistoria concluída: ' + m.local, 'ok');
+      else tvmEvento('✅ ' + m.local + ': ' + qt + (m.telas.length > 1 ? ' voltaram' : ' voltou') + ' a funcionar', 'ok');
+    });
+  }
+  _tvmAnterior = {}; Object.keys(agora).forEach(function(key){ _tvmAnterior[key] = agora[key].s; });
+
+  // contadores
+  const v = Object.values(agora);
+  const nP = v.filter(function(x){ return x.s === 'prob'; }).length, nV = v.filter(function(x){ return x.s === 'vist'; }).length;
+  document.getElementById('tvmNVm').textContent = nP;
+  document.getElementById('tvmNAz').textContent = nV;
+  document.getElementById('tvmNVd').textContent = v.length - nP - nV;
+  document.getElementById('tvmNTot').textContent = v.length;
+  document.getElementById('tvmKVm').classList.toggle('alerta', nP > 0);
+  document.getElementById('tvmRelogio').textContent = tvmHora();
+
+  // listas laterais, por local
+  const lista = function(s){
+    const r = {};
+    v.filter(function(x){ return x.s === s; }).forEach(function(x){
+      const t = x.t; const o = (r[t.local] = r[t.local] || { n: 0, os: {}, desde: Infinity });
+      o.n++; if(t.os && t.os.code) o.os[t.os.code] = 1;
+      if(t.os && t.os.dataAbertura) o.desde = Math.min(o.desde, t.os.dataAbertura);
+    });
+    return r;
+  };
+  const dias = function(d){ if(!isFinite(d)) return ''; const n = Math.floor((Date.now() - d) / 86400000); return n <= 0 ? 'hoje' : n + (n === 1 ? ' dia' : ' dias'); };
+  const p = lista('prob'), vi = lista('vist');
+  const linha = function(cor, l, x, comDias){
+    return '<div class="tvm-item"><b style="color:' + cor + '">' + x.n + (x.n > 1 ? ' telas' : ' tela') + '</b><span>' + escVist(l) +
+      ' <span class="x">· ' + escVist(Object.keys(x.os).join(', ') || 'OS') + (comDias && dias(x.desde) ? ' · ' + dias(x.desde) : '') + '</span></span></div>';
+  };
+  document.getElementById('tvmProb').innerHTML = Object.keys(p).length
+    ? Object.keys(p).sort(function(a, b){ return p[a].desde - p[b].desde; }).map(function(l){ return linha('#F0386B', l, p[l], true); }).join('')
+    : '<div class="tvm-vazio">Nenhuma tela com problema 🎉</div>';
+  document.getElementById('tvmVist').innerHTML = Object.keys(vi).length
+    ? Object.keys(vi).map(function(l){ return linha('#4F8BFF', l, vi[l], false); }).join('')
+    : '<div class="tvm-vazio">Nenhuma vistoria agora</div>';
+}
+
+/* --- encaixe no tamanho real do widget/TV (refeito a cada 2 s) --- */
+function tvmEscala(){
   var de=document.documentElement;
-  var W=Math.max(de.clientWidth||0, window.innerWidth||0)||1920, H=Math.max(de.clientHeight||0, window.innerHeight||0)||1080;
+  /* a TV box às vezes "estica" a página até a largura do conteúdo (1920) e informa esse tamanho falso:
+     por isso usa o MENOR tamanho entre janela, página e tela */
+  var menor=function(l){ var v=l.filter(function(n){ return n>0; }); return v.length?Math.min.apply(null,v):0; };
+  var W=menor([de.clientWidth, window.innerWidth, screen.width])||1920, H=menor([de.clientHeight, window.innerHeight, screen.height])||1080;
   var s=Math.min(W/1920,H/1080), x=Math.round((W-1920*s)/2), y=Math.round((H-1080*s)/2);
-  var t='translate('+x+'px,'+y+'px) scale('+s+')', p=$('palco');
+  var t='translate('+x+'px,'+y+'px) scale('+s+')', p=document.getElementById('tvmPalco');
   if(p.style.transform!==t){ p.style.webkitTransform=t; p.style.transform=t; }
 }
-setInterval(escala,2000); addEventListener('load',escala); addEventListener('orientationchange',escala);
+function msg(t){ var m=document.getElementById('tvmMsg'); m.textContent=t||''; m.style.display=t?'block':'none'; }
+
+/* --- dados: OS e locais pelo Supabase, com a chave do link --- */
+function rpc(fn){
+  return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_ANON,Authorization:'Bearer '+SB_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_chave:CHAVE})})
+    .then(function(r){ if(r.status===401||r.status===403) throw new Error('chave'); if(!r.ok) throw new Error(fn+' '+r.status); return r.json(); });
+}
+function ts(v){ if(!v) return null; if(typeof v==='number') return v; var n=Date.parse(v); return isNaN(n)?null:n; }
+function lista(v){ return Array.isArray(v)?v:(v?String(v).split(/[;,\n]/).map(function(x){return x.trim();}).filter(Boolean):[]); }
+function itemOS(r){ return {code:r.codigo, acao:r.acao, local:r.local, tipo:r.tipo, diagnostico:r.diagnostico, status:r.status,
+  arquivada:!!r.arquivada, telaCodigo:r.tela_codigo, vistoriaLocais:lista(r.vistoria_locais), dataAbertura:ts(r.data_abertura)}; }
+function gruposDoBanco(linhas){
+  var ativos=(linhas||[]).filter(function(l){return l.ativo!==false;}).sort(function(a,b){return ((a.ordem||0)-(b.ordem||0))||((a.id||0)-(b.id||0));});
+  var g=[], pos={};
+  ativos.forEach(function(l){ if(!(l.grupo in pos)){ pos[l.grupo]=g.length; g.push({grupo:l.grupo,tipo:l.tipo||'',locais:[]}); } g[pos[l.grupo]].locais.push({nome:l.local,qtd:l.qtd||1}); });
+  return g;
+}
+var primeira=true;
+function carregar(){
+  if(!CHAVE){ msg('Falta a chave no link desta TV.'); return; }
+  Promise.all([rpc('tv_os'),rpc('tv_mapa')]).then(function(r){
+    items=(r[0]||[]).map(itemOS); EMPRESA.telas=gruposDoBanco(r[1]);
+    msg(''); renderModoTVMapa();
+    if(primeira){ primeira=false; tvmEvento('🖥️ Telão ligado — mostrando '+_tvmTotal+' telas','az'); }
+  }).catch(function(e){
+    if(e.message==='chave') msg('A chave do link desta TV não vale mais.');
+    else document.getElementById('tvmVivo').lastChild.textContent='sem conexão · tentando de novo';
+  });
+}
+
+/* --- navegador sem "gap" em flex --- */
 (function(){ var d=document.createElement('div'); d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
   d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div')); document.body.appendChild(d);
   if(d.scrollHeight!==1) document.documentElement.className+=' semgap'; document.body.removeChild(d); })();
-addEventListener('resize',escala); escala();
-setInterval(()=>{ const d=new Date(); $('hora').textContent=p2(d.getHours())+':'+p2(d.getMinutes()); },1000);
 
-async function tudo(caminho){ const L=[]; for(let de=0;;de+=1000){ const r=await fetch(SB_URL+'/rest/v1/'+caminho,{headers:{apikey:SB_ANON,Authorization:'Bearer '+await token(),Range:de+'-'+(de+999)}});
-  if(r.status===401) throw new Error('login expirou'); if(!r.ok) throw new Error(caminho.split('?')[0]+' '+r.status); const lote=await r.json(); L.push(...lote); if(lote.length<1000) break; } return L; }
-const pega=async c=>{ try{ return await tudo(c); }catch(e){ if(/login/.test(e.message)) throw e; return null; } };
-
-/* ---------- dados ---------- */
-/* sem login: a chave vem no próprio link (…/tv#chave=XXXX-XXXX-XXXX) */
-const CHAVE=decodeURIComponent(((location.hash||'').match(/chave=([^&]+)/i)||[])[1]||'').trim();
-function avisoTela(t){ let a=document.getElementById('avisoTela'); if(!a){ a=document.createElement('div'); a.id='avisoTela'; a.style.cssText='position:absolute;left:56px;right:56px;top:420px;text-align:center;font-size:40px;font-weight:700;color:#F2A93B'; $('palco').appendChild(a); } a.textContent=t; a.style.display=t?'block':'none'; }
-async function rpc(fn){ const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_ANON,Authorization:'Bearer '+SB_ANON,'Content-Type':'application/json'},body:JSON.stringify({p_chave:CHAVE})});
-  if(r.status===401||r.status===403) throw new Error('chave'); if(!r.ok) throw new Error(fn+' '+r.status); return r.json(); }
-let D={mats:[],movs:[],trocas:[],os:[],mapa:[],bens:[],pend:0};
-async function carregar(){
-  if(!CHAVE){ avisoTela('Falta a chave no link desta TV.'); return; }
-  try{
-    if(document.getElementById('t-os')||document.getElementById('t-mapa')){ const os=await rpc('tv_os'); if(Array.isArray(os)) D.os=os.map(itemOS); }
-    if(document.getElementById('t-mapa')){ const m=await rpc('tv_mapa'); if(Array.isArray(m)) D.mapa=m; }
-    if(document.getElementById('t-almox')){ const e=await rpc('tv_estoque')||{}; D.mats=e.mats||[]; D.movs=e.movs||[]; D.trocas=e.trocas||[]; }
-    avisoTela(''); const d=new Date(); $('at').innerHTML='atualizado<br>'+p2(d.getHours())+':'+p2(d.getMinutes());
-    pintaTudo();
-  }catch(e){ if(e.message==='chave') avisoTela('A chave do link desta TV não vale mais. Peça o link novo.'); else $('at').textContent='sem conexão · tentando de novo'; }
-}
-const ts=v=>v?(typeof v==='number'?v:Date.parse(v)||null):null;
-const arr=v=>Array.isArray(v)?v:(v?String(v).split(/[;,\n]/).map(x=>x.trim()).filter(Boolean):[]);
-function itemOS(r){ return {code:r.codigo,acao:r.acao,local:r.local,tipo:r.tipo,status:r.status,tecnico:r.tecnico,encerradoPor:r.encerrado_por,
-  dataAbertura:ts(r.data_abertura),dataConclusao:ts(r.data_conclusao),pausaInicio:ts(r.pausa_inicio),tempoPausado:Number(r.tempo_pausado_ms)||0,
-  compraMaterial:!!r.compra_material,materialEntregue:!!r.material_entregue,diagnostico:r.diagnostico,arquivada:!!r.arquivada,telaCodigo:r.tela_codigo,vistoriaLocais:arr(r.vistoria_locais)}; }
-
-/* ---------- regras do Painel de OS (as mesmas do painel) ---------- */
-const PRAZO_MS=3*24*60*60*1000;
-function aguardandoPeca(x){ if(!x||x.status==='concluida') return false; if(x.materialEntregue) return false; return !!x.compraMaterial; }
-function tempoPausado(x){ let p=x.tempoPausado||0; if(x.pausaInicio) p+=Date.now()-x.pausaInicio; return p; }
-function tempoUtil(x){ if(!x||!x.dataAbertura) return 0; const fim=x.dataConclusao||Date.now(); return Math.max(0,(fim-x.dataAbertura)-tempoPausado(x)); }
-function estaAtrasada(x){ if(!x||x.status==='concluida') return false; if(aguardandoPeca(x)) return false; return tempoUtil(x)>PRAZO_MS; }
-function resumoOS(b){ return { emitidas:b.length, realizadas:b.filter(x=>x.status==='concluida').length, atrasadas:b.filter(estaAtrasada).length, aguardando:b.filter(aguardandoPeca).length,
-  andamento:b.filter(x=>x.status==='andamento'&&!estaAtrasada(x)&&!aguardandoPeca(x)).length, abertas:b.filter(x=>x.status==='aberta'&&!estaAtrasada(x)&&!aguardandoPeca(x)).length }; }
-function mtMesmoLocal(nomeLocal,localOS){ if(!localOS) return false; const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-  const a=norm(nomeLocal),b=norm(localOS); if(!a||!b) return false; if(a===b) return true; const pp=(t,al)=>t===al||t.startsWith(al+' '); return pp(b,a)||pp(a,b); }
-function mtNumerosTelaNoTexto(os){ const txt=((os.tipo||'')+' '+(os.diagnostico||'')+' '+(os.local||'')).toLowerCase(); if(!/tela/.test(txt)) return [];
-  const nums=[], re=/telas?\s*n?º?\s*([0-9º°]+(?:\s*(?:,|e|\s)\s*[0-9º°]+)*)/g; let m; while((m=re.exec(txt))!==null){ (m[1].match(/\d{1,3}/g)||[]).forEach(n=>nums.push(parseInt(n,10))); } return [...new Set(nums)]; }
-function mtCodigo(grupo,local,i){ const m=String(local).match(/(\d+)/); let pre; if(grupo==='Terminais') pre='T'+(m?m[1]:''); else if(grupo==='Estações') pre='E'+(m?m[1]:''); else pre=String(local).split(/[\s(—]/)[0].slice(0,7).toUpperCase(); return pre+'-'+String(i).padStart(2,'0'); }
-function gruposDoMapa(){ const ativos=(D.mapa||[]).filter(l=>l.ativo!==false).sort((a,b)=>((a.ordem||0)-(b.ordem||0))||((a.id||0)-(b.id||0))); const g=[],pos={};
-  ativos.forEach(l=>{ if(!(l.grupo in pos)){ pos[l.grupo]=g.length; g.push({grupo:l.grupo,tipo:l.tipo||'',locais:[]}); } g[pos[l.grupo]].locais.push({nome:l.local,qtd:l.qtd||1}); }); return g; }
-function doMesAtual(x){ if(!x||!x.dataAbertura) return false; const d=new Date(x.dataAbertura), a=new Date(); return d.getFullYear()===a.getFullYear()&&d.getMonth()===a.getMonth(); }
-function mtMontar(){ const items=D.os.filter(doMesAtual), abertas=items.filter(x=>x.status!=='concluida'&&!x.arquivada);
-  return gruposDoMapa().map(g=>({grupo:g.grupo,tipo:g.tipo,locais:g.locais.map(loc=>{
-    const bate=L=>mtMesmoLocal(loc.nome,L)||mtMesmoLocal(g.grupo+' '+loc.nome,L); const naVist=os=>(os.vistoriaLocais||[]).some(bate);
-    const doLocal=abertas.filter(os=>bate(os.local)||naVist(os)); const jaTeve=items.some(os=>bate(os.local)||naVist(os));
-    const ehVisita=os=>os.acao==='visita'; const semCod=doLocal.filter(os=>!os.telaCodigo); const osNum={}, vistNum={}; let osGen=null, vistGen=null;
-    semCod.forEach(os=>{ const ns=mtNumerosTelaNoTexto(os); if(ehVisita(os)){ if(ns.length) ns.forEach(n=>{ if(!vistNum[n]) vistNum[n]=os; }); else if(!vistGen) vistGen=os; } else { if(ns.length) ns.forEach(n=>{ if(!osNum[n]) osNum[n]=os; }); else if(!osGen) osGen=os; } });
-    const telas=[]; for(let i=1;i<=(loc.qtd||0);i++){ const cod=mtCodigo(g.grupo,loc.nome,i); const bruta=doLocal.find(os=>(os.telaCodigo||'')===cod);
-      const osT=(bruta&&!ehVisita(bruta))?bruta:null, vT=(bruta&&ehVisita(bruta))?bruta:null; let st;
-      if(osT) st='nc'; else if(osNum[i]) st='nc'; else if(osGen) st='local'; else if(vT) st='vistoria'; else if(vistNum[i]) st='vistoria'; else if(vistGen) st='vistoria'; else if(jaTeve) st='ok'; else st='pend';
-      telas.push({num:i,codigo:cod,status:st}); }
-    return {nome:loc.nome,telas}; })})); }
-const estadoTV=st=>(st==='nc'||st==='local')?'prob':(st==='vistoria'?'vist':(st==='pend'?'pend':'ok'));
-
-/* ---------- regras do Controle de Estoque ---------- */
-function saldos(){ const s={}; (D.movs||[]).forEach(v=>{ if(v.tipo==='saida'&&v.pendente) return; const q=num(v.qtd); s[v.material_id]=(s[v.material_id]||0)+(v.tipo==='saida'?-q:q); }); return s; }
-
-/* ---------- telas ---------- */
-function kpi(rot,v,cor,din){ return '<div class="kpi'+(din?' din':'')+'" style="border-top-color:'+cor+'"><b style="color:'+cor+'">'+(din?brl(v):Number(v).toLocaleString('pt-BR'))+'</b><small>'+esc(rot)+'</small></div>'; }
-function pintaAlmox(){
-  const s=saldos(), mats=D.mats||[]; const z=[],b=[]; let valor=0;
-  mats.forEach(m=>{ const q=s[m.id]||0, mn=num(m.minimo); valor+=Math.max(0,q)*num(m.preco); if(q<=0) z.push(m); else if(mn>0&&q<mn) b.push(m); });
-  const hoje=new Date(), mes=hoje.getFullYear()+'-'+p2(hoje.getMonth()+1); const doMes=t=>(D.movs||[]).filter(v=>v.tipo===t&&String(v.data||'').slice(0,7)===mes).length;
-  $('almoxKpis').innerHTML=kpi('Produtos',mats.length,'#5BC0DE')+kpi('Abaixo do mínimo',b.length,'#F2A93B')+kpi('Zerados',z.length,'#E0187B')+kpi('Entradas no mês',doMes('entrada'),'#5BC0DE')+kpi('Saídas no mês',doMes('saida'),'#EE6B57')+kpi('Valor em estoque',valor,'#A87BB8',true);
-  const P=(D.trocas||[]).slice().sort((a,c)=>String(a.quando||'').localeCompare(String(c.quando||''))).slice(0,9);
-  $('almoxPedidos').innerHTML=P.length?P.map(t=>'<div class="lin"><span>'+esc(t.quem||'—')+(t.os?' · '+esc(t.os):'')+'</span><span>'+esc(t.onde||'')+'</span></div>').join(''):'<div class="vazio">Ninguém esperando material agora.</div>';
-  $('almoxZerados').innerHTML=z.length?z.slice(0,9).map(m=>'<div class="lin"><span>'+esc(m.nome)+'</span><span>mín. '+esc(m.minimo||0)+' '+esc(m.unidade||'')+'</span></div>').join('')+(z.length>9?'<div class="vazio">e mais '+(z.length-9)+'…</div>':''):'<div class="vazio">Nenhum produto zerado.</div>';
-}
-function pintaMapa(){
-  const G=mtMontar(); let nP=0,nV=0,nT=0,nPd=0;
-  $('mapaGrupos').innerHTML=G.map(g=>{ let tot=0; const locs=g.locais.map(l=>{ tot+=l.telas.length; return '<div class="loc"><em>'+esc(l.nome)+'</em><div class="tl">'+l.telas.map(t=>{ const e=estadoTV(t.status); nT++; if(e==='prob') nP++; else if(e==='vist') nV++; else if(e==='pend') nPd++; return '<div class="t '+(e==='ok'?'':e)+'" title="'+esc(t.codigo)+'"></div>'; }).join('')+'</div></div>'; }).join('');
-    return '<div class="grp"><h4>'+esc(g.grupo)+' <small>· '+tot+' telas</small></h4><div class="locs">'+locs+'</div></div>'; }).join('')||'<div class="vazio">O Mapa de Telas ainda não tem locais cadastrados.</div>';
-  $('mapaLeg').innerHTML='<div><i style="background:#E0187B"></i><b>'+nP+'</b> com problema</div><div><i style="background:#2FA4E7"></i><b>'+nV+'</b> em vistoria</div><div><i style="background:#2FBF8F"></i><b>'+(nT-nP-nV-nPd)+'</b> OS do mês resolvida</div><div><i style="background:#4A4256"></i><b>'+nPd+'</b> sem OS no mês</div><div><b>'+nT+'</b> telas</div>';
-}
-function rosca(fatias,total){ const R=150,r=95,cx=170,cy=170; if(!total) return '<svg width="340" height="340"><circle cx="170" cy="170" r="122" fill="none" stroke="#2E2639" stroke-width="55"/><text x="170" y="180" text-anchor="middle" font-size="30" fill="#857C93">sem OS</text></svg>';
-  let a=-Math.PI/2; const arcos=fatias.filter(f=>f.v>0).map(f=>{ const ang=f.v/total*Math.PI*2, a2=a+ang; const big=ang>Math.PI?1:0;
-    const pt=(rr,an)=>(cx+rr*Math.cos(an)).toFixed(1)+' '+(cy+rr*Math.sin(an)).toFixed(1);
-    const d=ang>=Math.PI*2-1e-6?'M '+pt(R,0)+' A '+R+' '+R+' 0 1 1 '+pt(R,Math.PI)+' A '+R+' '+R+' 0 1 1 '+pt(R,0)+' M '+pt(r,0)+' A '+r+' '+r+' 0 1 0 '+pt(r,Math.PI)+' A '+r+' '+r+' 0 1 0 '+pt(r,0)
-      :'M '+pt(R,a)+' A '+R+' '+R+' 0 '+big+' 1 '+pt(R,a2)+' L '+pt(r,a2)+' A '+r+' '+r+' 0 '+big+' 0 '+pt(r,a)+' Z'; a=a2; return '<path d="'+d+'" fill="'+f.c+'" fill-rule="evenodd"/>'; }).join('');
-  return '<svg width="340" height="340" viewBox="0 0 340 340">'+arcos+'<text x="170" y="178" text-anchor="middle" font-size="64" font-weight="800" fill="#F3EFF7" font-family="Archivo">'+total+'</text><text x="170" y="214" text-anchor="middle" font-size="22" fill="#B3AABF">OS no mês</text></svg>'; }
-function pintaOS(){
-  const ag=new Date(), MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-  const doMes=D.os.filter(x=>{ if(!x.dataAbertura) return false; const d=new Date(x.dataAbertura); return d.getFullYear()===ag.getFullYear()&&d.getMonth()===ag.getMonth(); });
-  const r=resumoOS(doMes);
-  const N=[['Abertas',r.abertas,'#E5397F'],['Em andamento',r.andamento,'#5B8DEF'],['Aguard. material',r.aguardando,'#9B8AFB'],['Atrasadas',r.atrasadas,'#F7962C'],['Encerradas',r.realizadas,'#2FBF8F']];
-  $('osNums').innerHTML=N.map(n=>kpi(n[0],n[1],n[2])).join('');
-  $('osMesTit').textContent='Situação de '+MES[ag.getMonth()];
-  const F=[{n:'Encerradas',v:r.realizadas,c:'#2FBF8F'},{n:'Em andamento',v:r.andamento,c:'#5B8DEF'},{n:'Atrasadas',v:r.atrasadas,c:'#F7962C'},{n:'Aguard. material',v:r.aguardando,c:'#9B8AFB'},{n:'Abertas',v:r.abertas,c:'#E5397F'}];
-  $('osRosca').innerHTML=rosca(F,r.emitidas)+'<div class="lg">'+F.map(f=>'<div><i style="background:'+f.c+'"></i>'+f.n+'<b>'+f.v+'</b></div>').join('')+'</div>';
-  const ab=D.os.filter(x=>x.status!=='concluida'&&!x.arquivada&&doMesAtual(x)).sort((a,b)=>(a.dataAbertura||0)-(b.dataAbertura||0)).slice(0,8);
-  $('osLista').innerHTML=ab.length?ab.map(x=>{ const dias=Math.floor(tempoUtil(x)/864e5); const at=estaAtrasada(x), pc=aguardandoPeca(x);
-    return '<div class="lin"><span>'+esc(x.code||'OS')+' · '+esc(x.local||'')+'</span><span style="color:'+(at?'#F7962C':pc?'#9B8AFB':'#B3AABF')+'">'+(pc?'aguardando material':(dias+(dias===1?' dia':' dias')))+(x.tecnico?' · '+esc(x.tecnico):'')+'</span></div>'; }).join(''):'<div class="vazio">Nenhuma OS em aberto neste mês.</div>';
-}
-function barras(cont,el){ const L=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,8), mx=L.length?L[0][1]:1;
-  $(el).innerHTML=L.length?L.map(([k,v])=>'<div class="barra"><span>'+esc(k)+'</span><div><i style="width:'+Math.round(v/mx*100)+'%"></i></div><b>'+v+'</b></div>').join(''):'<div class="vazio">Sem bens cadastrados.</div>'; }
-function pintaPat(){
-  const B=D.bens||[], st=s=>B.filter(x=>String(x.status||'').toUpperCase()===s).length;
-  $('patKpis').innerHTML=kpi('Bens cadastrados',B.length,'#F58220')+kpi('Ativos',st('ATIVO'),'#2FBF8F')+kpi('Substituídos',st('SUBSTITUÍDO')+st('SUBSTITUIDO'),'#9B8AFB')+kpi('Para lançar',D.pend||0,'#E0187B');
-  const c={}, l={}; B.forEach(x=>{ const k=x.categoria||'Sem categoria'; c[k]=(c[k]||0)+1; const m=x.local||'Sem local'; l[m]=(l[m]||0)+1; });
-  barras(c,'patCat'); barras(l,'patLoc');
-}
-function pintaTudo(){ try{ pintaAlmox(); }catch(e){} try{ pintaMapa(); }catch(e){} try{ pintaOS(); }catch(e){} try{ pintaPat(); }catch(e){} }
-
-/* ---------- giro das telas (o controle remoto também funciona) ---------- */
-const TELAS=[...document.querySelectorAll('.tela')]; let atual=0, pausado=false, t0=Date.now();
-$('pontos').innerHTML=TELAS.map((t,i)=>'<span data-i="'+i+'"><i><b></b></i>'+esc(t.dataset.nome)+'</span>').join('');
-function vai(i){ atual=(i+TELAS.length)%TELAS.length; TELAS.forEach((t,k)=>t.classList.toggle('on',k===atual)); document.querySelectorAll('#pontos span').forEach((s,k)=>s.classList.toggle('on',k===atual));
-  $('subt').textContent='Painel de OS'; t0=Date.now(); }
-setInterval(()=>{ const b=document.querySelector('#pontos span.on b'); const f=pausado?0:Math.min(1,(Date.now()-t0)/GIRO); if(b) b.style.width=(f*100)+'%';  },200);
-addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight') vai(atual+1); else if(e.key==='ArrowLeft') vai(atual-1);
-  else if(e.key==='Enter'||e.key===' '){ pausado=!pausado; $('pausa').style.display=pausado?'block':'none'; t0=Date.now(); } });
-vai(0); carregar(); setInterval(carregar,ATUALIZA);
-})();
+tvmEscala(); setInterval(tvmEscala,2000); addEventListener('resize',tvmEscala); addEventListener('load',tvmEscala);
+carregar(); setInterval(carregar,30000);
+setInterval(function(){ var r=document.getElementById('tvmRelogio'); if(r) r.textContent=tvmHora(); },15000);
 </script>
 </body>
 </html>
