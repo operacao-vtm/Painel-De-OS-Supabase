@@ -13,76 +13,81 @@
 :root{--fundo:#0E0B13;--painel:#1A1522;--painel2:#221C2C;--linha:#2E2639;--ink:#F3EFF7;--ink2:#B3AABF;--ink3:#857C93;
   --mag:#E0187B;--lar:#F58220;--azul:#2FA4E7;--roxo:#9B8AFB;--verde:#2FBF8F;--amar:#F2A93B}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--fundo);color:var(--ink);font-family:'DM Sans',system-ui,Arial,sans-serif;overflow:hidden;cursor:none}
-#palco{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;transform:translate(-50%,-50%)}
-.topo{position:absolute;left:0;top:0;width:1920px;height:110px;display:flex;align-items:center;gap:24px;padding:0 56px;border-bottom:1px solid var(--linha)}
-.marca{display:flex;align-items:flex-end;gap:6px;height:44px}.marca i{display:block;width:12px;border-radius:4px;background:linear-gradient(180deg,var(--lar),var(--mag))}
+html,body{margin:0;height:100%;background:#0E0B13;color:#F3EFF7;font-family:'DM Sans',system-ui,Arial,sans-serif;overflow:hidden;cursor:none}
+#palco{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#0E0B13;-webkit-transform-origin:0 0;transform-origin:0 0}
+.topo{position:absolute;left:0;top:0;width:1920px;height:110px;display:flex;align-items:center;gap:24px;padding:0 56px;border-bottom:1px solid #2E2639}
+.marca{display:flex;align-items:flex-end;gap:6px;height:44px}.marca i{display:block;width:12px;border-radius:4px;background:linear-gradient(180deg,#F58220,#E0187B)}
 .topo h1{font-family:Archivo,Arial;font-weight:800;font-size:40px;margin:0}
-.topo .sub{font-size:24px;color:var(--ink2)}
+.topo .sub{font-size:24px;color:#B3AABF}
 .topo .esp{flex:1}
 .hora{font-family:Archivo;font-size:52px;font-weight:700;font-variant-numeric:tabular-nums}
-.at{font-size:20px;color:var(--ink3);text-align:right;line-height:1.2}
+.at{font-size:20px;color:#857C93;text-align:right;line-height:1.2}
 .pontos{position:absolute;left:0;bottom:0;width:1920px;height:56px;display:flex;align-items:center;justify-content:center;gap:16px}
-.pontos span{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--ink3)}
-.pontos span i{display:block;width:44px;height:6px;border-radius:3px;background:var(--linha);overflow:hidden;position:relative}
-.pontos span.on{color:var(--ink)}
-.pontos span.on i b{position:absolute;left:0;top:0;bottom:0;background:var(--mag);width:0}
+.pontos span{display:flex;align-items:center;gap:10px;font-size:20px;color:#857C93}
+.pontos span i{display:block;width:44px;height:6px;border-radius:3px;background:#2E2639;overflow:hidden;position:relative}
+.pontos span.on{color:#F3EFF7}
+.pontos span.on i b{position:absolute;left:0;top:0;bottom:0;background:#E0187B;width:0}
 .tela{position:absolute;left:56px;top:140px;width:1808px;height:860px;opacity:0;transition:opacity .6s;pointer-events:none}
 .tela.on{opacity:1}
 h2{font-family:Archivo;font-weight:800;font-size:44px;margin:0 0 22px}
-h2 small{font-family:'DM Sans';font-weight:500;font-size:24px;color:var(--ink2);margin-left:10px}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.kpi{background:var(--painel);border-radius:20px;padding:24px 26px;border-top:6px solid var(--c)}
-.kpi b{display:block;font-family:Archivo;font-weight:800;font-size:64px;line-height:1.05;color:var(--c);font-variant-numeric:tabular-nums}
+h2 small{font-family:'DM Sans';font-weight:500;font-size:24px;color:#B3AABF;margin-left:10px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;grid-gap:20px}
+.kpi{background:#1A1522;border-radius:20px;padding:24px 26px;border-top:6px solid #444}
+.kpi b{display:block;font-family:Archivo;font-weight:800;font-size:64px;line-height:1.05;font-variant-numeric:tabular-nums}
 .kpi.din b{font-size:42px;line-height:1.5}
-.kpi small{font-size:22px;color:var(--ink2)}
-.cols{display:grid;gap:24px;margin-top:26px}
-.caixa{background:var(--painel);border-radius:20px;padding:24px 28px;overflow:hidden}
-.caixa h3{font-size:26px;margin:0 0 14px;color:var(--ink2);font-weight:700}
-.lin{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--linha);font-size:25px}
+.kpi small{font-size:22px;color:#B3AABF}
+.cols{display:grid;gap:24px;grid-gap:24px;margin-top:26px}
+.caixa{background:#1A1522;border-radius:20px;padding:24px 28px;overflow:hidden}
+.caixa h3{font-size:26px;margin:0 0 14px;color:#B3AABF;font-weight:700}
+.lin{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid #2E2639;font-size:25px}
 .lin:first-of-type{border-top:0}
-.lin span:last-child{color:var(--ink2);white-space:nowrap}
-.vazio{font-size:24px;color:var(--ink3);padding:10px 0}
+.lin span:last-child{color:#B3AABF;white-space:nowrap}
+.vazio{font-size:24px;color:#857C93;padding:10px 0}
 /* mapa de telas */
 .mapa{display:flex;flex-wrap:wrap;gap:18px;align-content:flex-start}
-.grp{background:var(--painel);border-radius:18px;padding:16px 18px;max-width:100%}
-.grp h4{margin:0 0 12px;font-size:28px;color:var(--ink2)}
-.grp h4 small{color:var(--ink3);font-weight:500}
+.grp{background:#1A1522;border-radius:18px;padding:16px 18px;max-width:100%}
+.grp h4{margin:0 0 12px;font-size:28px;color:#B3AABF}
+.grp h4 small{color:#857C93;font-weight:500}
 .locs{display:flex;flex-wrap:wrap;gap:10px 18px}
 .loc{display:flex;align-items:center;gap:8px}
-.loc em{font-style:normal;font-size:22px;color:var(--ink3);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loc em{font-style:normal;font-size:22px;color:#857C93;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tl{display:flex;gap:4px;flex-wrap:wrap}
-.t{width:38px;height:38px;border-radius:8px;background:var(--verde)}
-.t.prob{background:var(--mag);box-shadow:0 0 0 3px rgba(224,24,123,.35)}
-.t.vist{background:var(--azul)}
+.t{width:38px;height:38px;border-radius:8px;background:#2FBF8F}
+.t.prob{background:#E0187B;box-shadow:0 0 0 3px rgba(224,24,123,.35)}
+.t.vist{background:#2FA4E7}
 .t.pend{background:#4A4256}
 .leg{display:flex;gap:28px;margin-bottom:18px}
-.leg div{display:flex;align-items:center;gap:12px;font-size:24px;color:var(--ink2)}
-.leg b{font-family:Archivo;font-size:40px;color:var(--ink)}
+.leg div{display:flex;align-items:center;gap:12px;font-size:24px;color:#B3AABF}
+.leg b{font-family:Archivo;font-size:40px;color:#F3EFF7}
 .leg i{display:block;width:24px;height:24px;border-radius:6px}
 /* andamento */
-.big5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.big5{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;grid-gap:20px}
 .rosca{display:flex;align-items:center;gap:22px}
 .rosca .lg div{display:flex;align-items:center;gap:12px;font-size:22px;margin:8px 0;white-space:nowrap}
 .rosca .lg i{display:block;width:18px;height:18px;border-radius:4px}
 .rosca .lg b{margin-left:auto;padding-left:18px;font-family:Archivo}
 .barra{display:flex;align-items:center;gap:16px;margin:14px 0;font-size:24px}
 .barra span:first-child{width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barra div{flex:1;height:26px;background:var(--painel2);border-radius:8px;overflow:hidden}
-.barra div i{display:block;height:100%;background:var(--lar);border-radius:8px}
+.barra div{flex:1;height:26px;background:#221C2C;border-radius:8px;overflow:hidden}
+.barra div i{display:block;height:100%;background:#F58220;border-radius:8px}
 .barra b{width:80px;text-align:right;font-family:Archivo}
 /* login */
-#entrar{position:fixed;inset:0;background:var(--fundo);display:none;align-items:center;justify-content:center;cursor:auto;z-index:9}
+#entrar{position:fixed;top:0;right:0;bottom:0;left:0;background:#0E0B13;display:none;align-items:center;justify-content:center;cursor:auto;z-index:9}
 #entrar.on{display:flex}
-#entrar form{width:640px;background:var(--painel);border-radius:24px;padding:44px}
+#entrar form{width:640px;background:#1A1522;border-radius:24px;padding:44px}
 #entrar h2{font-size:40px}
-#entrar p{font-size:22px;color:var(--ink2);margin:0 0 24px}
-#entrar label{display:block;font-size:20px;color:var(--ink2);margin:16px 0 8px}
-#entrar input{width:100%;font-size:28px;padding:16px;border-radius:14px;border:2px solid var(--linha);background:var(--painel2);color:var(--ink)}
-#entrar input:focus,#entrar button:focus{outline:4px solid var(--lar)}
-#entrar button{margin-top:26px;width:100%;font-size:28px;font-weight:800;padding:18px;border:0;border-radius:14px;background:var(--mag);color:#fff}
+#entrar p{font-size:22px;color:#B3AABF;margin:0 0 24px}
+#entrar label{display:block;font-size:20px;color:#B3AABF;margin:16px 0 8px}
+#entrar input{width:100%;font-size:28px;padding:16px;border-radius:14px;border:2px solid #2E2639;background:#221C2C;color:#F3EFF7}
+#entrar input:focus,#entrar button:focus{outline:4px solid #F58220}
+#entrar button{margin-top:26px;width:100%;font-size:28px;font-weight:800;padding:18px;border:0;border-radius:14px;background:#E0187B;color:#fff}
 #eAviso{color:#FF8FB1;font-size:22px;min-height:28px;margin-top:12px}
-#pausa{position:absolute;right:56px;bottom:66px;font-size:20px;color:var(--amar);display:none}
+#pausa{position:absolute;right:56px;bottom:66px;font-size:20px;color:#F2A93B;display:none}
+/* navegador de TV antigo: sem gap em flex -> margens */
+.semgap .topo>*{margin-right:24px}.semgap .marca i{margin-right:6px}.semgap .lin>span:first-child{margin-right:16px}
+.semgap .mapa>.grp{margin:0 18px 18px 0}.semgap .locs>.loc{margin:0 18px 10px 0}.semgap .loc em{margin-right:8px}
+.semgap .tl>.t{margin:0 4px 4px 0}.semgap .leg>div{margin-right:28px}.semgap .leg i{margin-right:12px}
+.semgap .rosca>svg{margin-right:30px}.semgap .rosca .lg i{margin-right:12px}.semgap .barra>*{margin-right:16px}.semgap .pontos span{margin:0 8px}
 </style>
 </head>
 <body>
@@ -102,7 +107,7 @@ h2 small{font-family:'DM Sans';font-weight:500;font-size:24px;color:var(--ink2);
   <section class="tela" id="t-os" data-nome="Andamento das OS">
     <div class="big5" id="osNums"></div>
     <div class="cols" style="grid-template-columns:1120px 1fr">
-      <div class="caixa"><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px"><div><h3 id="osMesTit">Situação do mês</h3><div class="rosca" id="osRosca"></div></div><div><h3>Atendimentos VTM × EPX</h3><div class="rosca" id="osRoscaVE"></div></div></div></div>
+      <div class="caixa"><div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;grid-gap:20px"><div><h3 id="osMesTit">Situação do mês</h3><div class="rosca" id="osRosca"></div></div><div><h3>Atendimentos VTM × EPX</h3><div class="rosca" id="osRoscaVE"></div></div></div></div>
       <div class="caixa"><h3>OS em aberto deste mês</h3><div id="osLista"></div></div>
     </div>
   </section>
@@ -127,7 +132,17 @@ const num=v=>{ if(typeof v==='number') return v; const t=String(v==null?'':v).tr
 const p2=n=>String(n).padStart(2,'0');
 
 /* ---------- escala: o palco de 1920×1080 cabe em qualquer TV ---------- */
-function escala(){ const s=Math.min(innerWidth/1920,innerHeight/1080); $('palco').style.transform='translate(-50%,-50%) scale('+s+')'; }
+function escala(){
+  var de=document.documentElement;
+  var W=Math.max(de.clientWidth||0, window.innerWidth||0)||1920, H=Math.max(de.clientHeight||0, window.innerHeight||0)||1080;
+  var s=Math.min(W/1920,H/1080), x=Math.round((W-1920*s)/2), y=Math.round((H-1080*s)/2);
+  var t='translate('+x+'px,'+y+'px) scale('+s+')', p=$('palco');
+  if(p.style.transform!==t){ p.style.webkitTransform=t; p.style.transform=t; }
+}
+setInterval(escala,2000); addEventListener('load',escala); addEventListener('orientationchange',escala);
+(function(){ var d=document.createElement('div'); d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden';
+  d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div')); document.body.appendChild(d);
+  if(d.scrollHeight!==1) document.documentElement.className+=' semgap'; document.body.removeChild(d); })();
 addEventListener('resize',escala); escala();
 setInterval(()=>{ const d=new Date(); $('hora').textContent=p2(d.getHours())+':'+p2(d.getMinutes()); },1000);
 
@@ -191,7 +206,7 @@ const estadoTV=st=>(st==='nc'||st==='local')?'prob':(st==='vistoria'?'vist':(st=
 function saldos(){ const s={}; (D.movs||[]).forEach(v=>{ if(v.tipo==='saida'&&v.pendente) return; const q=num(v.qtd); s[v.material_id]=(s[v.material_id]||0)+(v.tipo==='saida'?-q:q); }); return s; }
 
 /* ---------- telas ---------- */
-function kpi(rot,v,cor,din){ return '<div class="kpi'+(din?' din':'')+'" style="--c:'+cor+'"><b>'+(din?brl(v):Number(v).toLocaleString('pt-BR'))+'</b><small>'+esc(rot)+'</small></div>'; }
+function kpi(rot,v,cor,din){ return '<div class="kpi'+(din?' din':'')+'" style="border-top-color:'+cor+'"><b style="color:'+cor+'">'+(din?brl(v):Number(v).toLocaleString('pt-BR'))+'</b><small>'+esc(rot)+'</small></div>'; }
 function pintaAlmox(){
   const s=saldos(), mats=D.mats||[]; const z=[],b=[]; let valor=0;
   mats.forEach(m=>{ const q=s[m.id]||0, mn=num(m.minimo); valor+=Math.max(0,q)*num(m.preco); if(q<=0) z.push(m); else if(mn>0&&q<mn) b.push(m); });
@@ -205,7 +220,7 @@ function pintaMapa(){
   const G=mtMontar(); let nP=0,nV=0,nT=0,nPd=0;
   $('mapaGrupos').innerHTML=G.map(g=>{ let tot=0; const locs=g.locais.map(l=>{ tot+=l.telas.length; return '<div class="loc"><em>'+esc(l.nome)+'</em><div class="tl">'+l.telas.map(t=>{ const e=estadoTV(t.status); nT++; if(e==='prob') nP++; else if(e==='vist') nV++; else if(e==='pend') nPd++; return '<div class="t '+(e==='ok'?'':e)+'" title="'+esc(t.codigo)+'"></div>'; }).join('')+'</div></div>'; }).join('');
     return '<div class="grp"><h4>'+esc(g.grupo)+' <small>· '+tot+' telas</small></h4><div class="locs">'+locs+'</div></div>'; }).join('')||'<div class="vazio">O Mapa de Telas ainda não tem locais cadastrados.</div>';
-  $('mapaLeg').innerHTML='<div><i style="background:var(--mag)"></i><b>'+nP+'</b> com problema</div><div><i style="background:var(--azul)"></i><b>'+nV+'</b> em vistoria</div><div><i style="background:var(--verde)"></i><b>'+(nT-nP-nV-nPd)+'</b> OS do mês resolvida</div><div><i style="background:#4A4256"></i><b>'+nPd+'</b> sem OS no mês</div><div><b>'+nT+'</b> telas</div>';
+  $('mapaLeg').innerHTML='<div><i style="background:#E0187B"></i><b>'+nP+'</b> com problema</div><div><i style="background:#2FA4E7"></i><b>'+nV+'</b> em vistoria</div><div><i style="background:#2FBF8F"></i><b>'+(nT-nP-nV-nPd)+'</b> OS do mês resolvida</div><div><i style="background:#4A4256"></i><b>'+nPd+'</b> sem OS no mês</div><div><b>'+nT+'</b> telas</div>';
 }
 function rosca(fatias,total,rotulo){ rotulo=rotulo||'OS no mês'; const R=130,r=82,cx=150,cy=150; if(!total) return '<svg width="300" height="300"><circle cx="150" cy="150" r="106" fill="none" stroke="#2E2639" stroke-width="48"/><text x="150" y="160" text-anchor="middle" font-size="30" fill="#857C93">sem dados</text></svg>';
   let a=-Math.PI/2; const arcos=fatias.filter(f=>f.v>0).map(f=>{ const ang=f.v/total*Math.PI*2, a2=a+ang; const big=ang>Math.PI?1:0;
