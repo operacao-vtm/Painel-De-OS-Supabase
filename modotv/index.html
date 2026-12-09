@@ -264,7 +264,7 @@ function renderModoTVMapa(){
   const grupos = mtMontar();
   const telas = [];
   grupos.forEach(function(g){ g.locais.forEach(function(l){ l.telas.forEach(function(t){ telas.push(t); }); }); });
-  if(!_tvmIndice || telas.length !== _tvmTotal){ tvmMontaEstrutura(grupos); _tvmTotal = telas.length; }
+  if(!_tvmIndice || telas.length !== _tvmTotal){ tvmMontaEstrutura(grupos); _tvmTotal = telas.length; tvmAjusta(); }
   const agora = {};
   telas.forEach(function(t){
     const key = tvmChave(t), s = tvmEstado(t.status);
@@ -328,17 +328,46 @@ function renderModoTVMapa(){
     : '<div class="tvm-vazio">Nenhuma vistoria agora</div>';
 }
 
-/* --- encaixe no tamanho real do widget/TV (refeito a cada 2 s) --- */
+/* --- encaixe no tamanho real do widget/TV (refeito a cada 2 s) ---
+   1) Tudo cabe numa tela só: se o conteúdo (muitas telas/clientes) passa do
+      quadro de 1920x1080, o quadro de trabalho fica maior na mesma proporção
+      16:9 até tudo caber; depois o conjunto inteiro é reduzido para a TV.
+   2) Margem de segurança de 2% em cada lado, porque muitas TVs cortam a borda
+      da imagem (overscan). */
+var TVM_MARGEM=0.96, _tvmZ=1;
+function tvmFundo(el, palco){ var y=0; while(el && el!==palco){ y+=el.offsetTop; el=el.offsetParent; } return y; }
+function tvmCabe(){
+  var p=document.getElementById('tvmPalco'), lim=p.offsetHeight-26, limX=p.offsetWidth-32, ok=true;
+  var els=p.querySelectorAll('.tvm-grupo,.tvm-caixa,.tvm-kpis,.tvm-topo');
+  for(var i=0;i<els.length && ok;i++){
+    var e=els[i], topo=tvmFundo(e,p);
+    if(topo+e.offsetHeight>lim+1) ok=false;
+    var esq=0, a=e; while(a && a!==p){ esq+=a.offsetLeft; a=a.offsetParent; }
+    if(esq+e.offsetWidth>limX+1) ok=false;
+  }
+  return ok;
+}
+function tvmAjusta(){
+  var p=document.getElementById('tvmPalco'), z=1;
+  for(var i=0;i<26;i++){
+    p.style.width=Math.round(1920/z)+'px'; p.style.height=Math.round(1080/z)+'px';
+    if(tvmCabe()) break;
+    z=Math.round((z-0.025)*1000)/1000;
+  }
+  _tvmZ=z; tvmEscala();
+}
 function tvmEscala(){
   var de=document.documentElement;
   /* a TV box às vezes "estica" a página até a largura do conteúdo (1920) e informa esse tamanho falso:
      por isso usa o MENOR tamanho entre janela, página e tela */
   var menor=function(l){ var v=l.filter(function(n){ return n>0; }); return v.length?Math.min.apply(null,v):0; };
   var W=menor([de.clientWidth, window.innerWidth, screen.width])||1920, H=menor([de.clientHeight, window.innerHeight, screen.height])||1080;
-  var s=Math.min(W/1920,H/1080), x=Math.round((W-1920*s)/2), y=Math.round((H-1080*s)/2);
+  var PW=1920/_tvmZ, PH=1080/_tvmZ;
+  var s=Math.min(W/PW,H/PH)*TVM_MARGEM, x=Math.round((W-PW*s)/2), y=Math.round((H-PH*s)/2);
   var t='translate('+x+'px,'+y+'px) scale('+s+')', p=document.getElementById('tvmPalco');
   if(p.style.transform!==t){ p.style.webkitTransform=t; p.style.transform=t; }
 }
+function tvmConfere(){ if(_tvmIndice && !tvmCabe()) tvmAjusta(); else tvmEscala(); }
 function msg(t){ var m=document.getElementById('tvmMsg'); m.textContent=t||''; m.style.display=t?'block':'none'; }
 
 /* --- dados: OS e locais pelo Supabase, com a chave do link --- */
@@ -374,7 +403,7 @@ function carregar(){
   d.appendChild(document.createElement('div')); d.appendChild(document.createElement('div')); document.body.appendChild(d);
   if(d.scrollHeight!==1) document.documentElement.className+=' semgap'; document.body.removeChild(d); })();
 
-tvmEscala(); setInterval(tvmEscala,2000); addEventListener('resize',tvmEscala); addEventListener('load',tvmEscala);
+tvmEscala(); setInterval(tvmConfere,2000); addEventListener('resize',tvmEscala); addEventListener('load',function(){ if(_tvmIndice) tvmAjusta(); else tvmEscala(); });
 carregar(); setInterval(carregar,30000);
 setInterval(function(){ var r=document.getElementById('tvmRelogio'); if(r) r.textContent=tvmHora(); },15000);
 </script>
