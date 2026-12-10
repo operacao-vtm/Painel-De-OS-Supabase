@@ -1344,6 +1344,8 @@
 
   /* OS de totem: o formulário mostra só os campos da entrega/retirada */
   .modal.modo-totem .esconde-totem{ display:none !important; }
+  /* OS de totem: o Técnico responsável aparece sozinho, na largura toda */
+  .modal.modo-totem .linha-tec{ grid-template-columns:1fr; }
 
   /* ---------------- menu de 3 pontos (opções de configuração) ---------------- */
   .menu-mais{ position:relative; display:inline-block; }
@@ -2378,8 +2380,8 @@
       <div id="relatorioStatus" style="font-size:11px;border:1px solid var(--border);border-left:3px solid var(--amber);background:var(--panel-alt);border-radius:4px;padding:7px 9px;margin-bottom:6px;"></div>
       <button class="btn" id="btnVistoria" style="display:none;" onclick="openVistoria()">📋 Abrir relatório</button>
     </div>
-    <div class="row2 esconde-totem">
-      <div class="field">
+    <div class="row2 linha-tec">
+      <div class="field esconde-totem">
         <label>Solicitante</label>
         <input type="text" id="fSolicitante">
       </div>
@@ -5872,6 +5874,7 @@ function compartilharWhatsApp(osId){
     if(it.totemRespNome || it.totemRespContato){
       msg += `${E.person} Responsável pelo recebimento: ${it.totemRespNome || ''}${it.totemRespContato ? ' — ' + it.totemRespContato : ''}\n`;
     }
+    if(it.tecnico) msg += `${E.person} Técnico responsável: ${it.tecnico}\n`;
     msg += it.totemEntregue ? `${E.check} Totem entregue\n` : `${E2.espera} Totem ainda não entregue\n`;
     msg += `${E2.volta} Retirada prevista: ${it.totemRetirada ? dataHoraBR(it.totemRetirada) : 'a definir'}\n`;
     msg += `${E.tack} Status: ${statusTexto(it)}\n`;
